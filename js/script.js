@@ -40,6 +40,7 @@ const init = async () => {
   document.querySelector('#suggestions2').addEventListener('click', (event) => handleSelect(event, 2));
   document.querySelector('#fighter1').addEventListener('click', (event) => handleAttack(event, 1));
   document.querySelector('#fighter2').addEventListener('click', (event) => handleAttack(event, 2));
+  document.querySelector('#play-again').addEventListener('click', resetGame);
 };
 
 
@@ -214,5 +215,18 @@ const endBattle = (winnerSide) => {
   setTimeout(() => showScreen('results-screen'), 1500);
 }
 
+const resetGame = () => {
+  state.fighter1 = null;
+  state.fighter2 = null;
+
+  document.querySelector('#search1').value = '';
+  document.querySelector('#search2').value = '';
+
+  document.querySelector('#suggestions1').innerHTML = '';
+  document.querySelector('#suggestions2').innerHTML = '';
+
+  showScreen('selection-screen');
+
+}
 //startBattle();
 init();
