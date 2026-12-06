@@ -49,6 +49,7 @@ const init = async () => {
   document.querySelector('#fighter1').addEventListener('click', (event) => handleAttack(event, 1));
   document.querySelector('#fighter2').addEventListener('click', (event) => handleAttack(event, 2));
   document.querySelector('#play-again').addEventListener('click', resetGame);
+  document.querySelector('#start-battle').addEventListener('click', startBattle);
 };
 
 const loadPokemon = async (pokemonId) => {
@@ -187,10 +188,11 @@ const handleSelect = async (event, side) => {
   fighter.currentHp = fighter.hp;
 
   state[`fighter${side}`] = fighter;
-  container.innerHTML = `<p>${fighter.name} is ready!</p>`;
+  container.innerHTML = '';
+  renderPreview(fighter, side);
 
   if (state.fighter1 !== null && state.fighter2 !== null) {
-    startBattle();
+    document.querySelector('#start-battle').disabled = false;
   }
 };
 
@@ -236,7 +238,26 @@ const resetGame = () => {
   document.querySelector('#suggestions1').innerHTML = '';
   document.querySelector('#suggestions2').innerHTML = '';
 
+  document.querySelector('#preview1').innerHTML = '';
+  document.querySelector('#preview2').innerHTML = '';
+  document.querySelector('#start-battle').disabled = true;
+
   showScreen('selection-screen');
+};
+
+const renderPreview = (fighter, side) => {
+  const container = document.querySelector(`#preview${side}`);
+
+  const movesHTML = fighter.moves
+    .map((move) => `<button type="button" disabled>${move}</button>`)
+    .join('');
+
+  container.innerHTML = `
+  <img src="${fighter.spriteFront}" alt="${fighter.name}">
+  <h3>${fighter.name}</h3>
+  <p>HP: ${fighter.hp}</p>
+  <div class="moves">${movesHTML}</div>
+  `;
 };
 
 init();
