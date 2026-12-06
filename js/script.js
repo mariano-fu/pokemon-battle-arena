@@ -15,7 +15,8 @@ const loadPokemon = async (pokemonId) => {
 
     const fighter = {
       name: pokemon.name,
-      sprite: pokemon.sprites.versions['generation-iii'].emerald.back_shiny,
+      spriteFront: pokemon.sprites.versions['generation-iii'].emerald.front_default,
+      spriteBack: pokemon.sprites.versions['generation-iii'].emerald.back_default,
       hp: pokemon.stats.find((entry) => entry.stat.name === 'hp').base_stat,
       moves: pokemon.moves.slice(0, 4).map((entry) => entry.move.name),
     };
@@ -31,12 +32,20 @@ const loadPokemon = async (pokemonId) => {
 function renderFighter (fighter, side) {
   const container = document.querySelector(`#fighter${side}`);
 
+  let spriteURL;
+
+  if (side === 1) {
+    spriteURL = fighter.spriteBack; 
+  } else {
+    spriteURL = fighter.spriteFront;
+  }
+
   const movesHTML = fighter.moves
   .map((move) => `<button type="button">${move}</button>`)
   .join('');
 
   container.innerHTML = `
-    <img src="${fighter.sprite}" alt="$fighter.name}">
+    <img src="${spriteURL}" alt="${fighter.name}">
     <h2>${fighter.name}</h2>
     <p>HP: ${fighter.hp}</p>
     <div class="moves">${movesHTML}</div>`;
