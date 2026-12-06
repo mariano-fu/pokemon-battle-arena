@@ -194,7 +194,25 @@ const handleAttack = (event, side) => {
   const damage = Math.floor(Math.random() * 16) + 5;
   opponent.currentHp = Math.max(0, opponent.currentHp - damage);
   renderFighter(opponent, opponentSide);
+
+  if (opponent.currentHp === 0) {
+    endBattle(side);
+  }
 };
+
+const endBattle = (winnerSide) => {
+  const winner = state[`fighter${winnerSide}`]
+
+  const buttons = document.querySelectorAll('#in-game-screen button');
+  buttons.forEach((button) => {
+    button.disabled = true;
+  });
+
+  const message = document.querySelector(' #results-screen p');
+  message.textContent = `${winner.name} wins!`;
+
+  setTimeout(() => showScreen('results-screen'), 1500);
+}
 
 //startBattle();
 init();
