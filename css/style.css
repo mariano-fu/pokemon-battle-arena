@@ -5,3 +5,14 @@
 .active {
     display: grid;
 }
+
+.hp-bar {
+    width: 200px;
+    height: 12px;
+    background: gray;
+}
+
+.hp-fill {
+    height: 100%;
+    background: green;    
+}

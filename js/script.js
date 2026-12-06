@@ -88,10 +88,15 @@ function renderFighter (fighter, side) {
   .map((move) => `<button type="button">${move}</button>`)
   .join('');
 
+  const hpPercent = fighter.currentHp / fighter.hp * 100; 
+
   container.innerHTML = `
     <img src="${spriteURL}" alt="${fighter.name}">
     <h2>${fighter.name}</h2>
-    <p>HP: ${fighter.hp}</p>
+    <div class = "hp-bar">
+      <div class="hp-fill" style="width: ${hpPercent}%"></div>
+    </div>
+    <p>HP: ${fighter.currentHp}/${fighter.hp} </p>
     <div class="moves">${movesHTML}</div>`;
 };
 
@@ -163,6 +168,8 @@ const handleSelect = async (event, side) => {
     container.innerHTML = '<p>Pokemon not found</p>';
     return;
   }
+
+  fighter.currentHp = fighter.hp;
 
   state[`fighter${side}`] = fighter;
   container.innerHTML = `<p>${fighter.name} is ready!</p>`;
