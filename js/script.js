@@ -2,6 +2,34 @@ const ROOT_ENDPOINT = 'https://pokeapi.co/api/v2/';
 
 const POKEMON_ENDPOINT = `${ROOT_ENDPOINT}pokemon/`;
 
+let pokemonList = [];
+
+const loadPokemonList = async () => {
+  try {
+    const response = await fetch (POKEMON_ENDPOINT + '?limit=1351');
+
+    if (!response.ok) {
+      console.error('No fue posible cargar los datos');
+      return []; 
+    }
+
+    const data = await response.json();
+
+    const names = data.results.map((entry) => entry.name);
+
+    console.log(names);
+    return names;
+  } catch (e) {
+    console.error ('La petición falló', e);
+    return [];
+  }
+};
+
+const init = async () => {
+  pokemonList = await loadPokemonList();
+};
+
+
 const loadPokemon = async (pokemonId) => {
   try {
     const response = await fetch(POKEMON_ENDPOINT + pokemonId);
@@ -52,8 +80,8 @@ function renderFighter (fighter, side) {
 };
 
 const startBattle = async () => {
-  const fighter1 = await loadPokemon('groudon');
-  const fighter2 = await loadPokemon('kyogre');
+  const fighter1 = await loadPokemon('mewtwo');
+  const fighter2 = await loadPokemon('mew');
 
   renderFighter(fighter1, 1);
   renderFighter(fighter2, 2);
@@ -72,3 +100,5 @@ target.classList.add('active');
 };
 
 startBattle();
+showScreen('selection-screen')
+init();
