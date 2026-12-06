@@ -11,11 +11,11 @@ const state = {
 
 const loadPokemonList = async () => {
   try {
-    const response = await fetch (POKEMON_ENDPOINT + '?limit=1351');
+    const response = await fetch(POKEMON_ENDPOINT + '?limit=1351');
 
     if (!response.ok) {
       console.error('No fue posible cargar los datos');
-      return []; 
+      return [];
     }
 
     const data = await response.json();
@@ -24,7 +24,7 @@ const loadPokemonList = async () => {
 
     return names;
   } catch (e) {
-    console.error ('La petición falló', e);
+    console.error('La petición falló', e);
     return [];
   }
 };
@@ -32,8 +32,8 @@ const loadPokemonList = async () => {
 const init = async () => {
   showScreen('selection-screen');
   pokemonList = await loadPokemonList();
-  const debouncedSearch1 = debounce(() => handleSearch(1),300);
-  const debouncedSearch2 = debounce(() => handleSearch(2),300);
+  const debouncedSearch1 = debounce(() => handleSearch(1), 300);
+  const debouncedSearch2 = debounce(() => handleSearch(2), 300);
   document.querySelector('#search1').addEventListener('input', debouncedSearch1);
   document.querySelector('#search2').addEventListener('input', debouncedSearch2);
   document.querySelector('#suggestions1').addEventListener('click', (event) => handleSelect(event, 1));
@@ -43,21 +43,20 @@ const init = async () => {
   document.querySelector('#play-again').addEventListener('click', resetGame);
 };
 
-
 const loadPokemon = async (pokemonId) => {
   try {
     const response = await fetch(POKEMON_ENDPOINT + pokemonId);
 
     if (!response.ok) {
       console.error('No fue posible cargar los datos');
-      return null; 
+      return null;
     }
 
     const pokemon = await response.json();
 
     const fighter = {
       name: pokemon.name,
-      spriteFront: 
+      spriteFront:
         pokemon.sprites.versions['generation-iii']?.emerald.front_default ??
         pokemon.sprites.front_default,
       spriteBack: pokemon.sprites.versions['generation-iii']?.emerald?.back_default ??
@@ -68,7 +67,6 @@ const loadPokemon = async (pokemonId) => {
       moves: pokemon.moves.slice(0, 4).map((entry) => entry.move.name),
     };
 
-    console.log(fighter);
     return fighter;
   } catch (e) {
     console.error('La petición falló', e);
@@ -76,22 +74,22 @@ const loadPokemon = async (pokemonId) => {
   }
 };
 
-function renderFighter (fighter, side) {
+const renderFighter = (fighter, side) => {
   const container = document.querySelector(`#fighter${side}`);
 
   let spriteURL;
 
   if (side === 1) {
-    spriteURL = fighter.spriteBack; 
+    spriteURL = fighter.spriteBack;
   } else {
     spriteURL = fighter.spriteFront;
   }
 
   const movesHTML = fighter.moves
-  .map((move) => `<button type="button">${move}</button>`)
-  .join('');
+    .map((move) => `<button type="button">${move}</button>`)
+    .join('');
 
-  const hpPercent = fighter.currentHp / fighter.hp * 100; 
+  const hpPercent = fighter.currentHp / fighter.hp * 100;
 
   container.innerHTML = `
     <img src="${spriteURL}" alt="${fighter.name}">
@@ -103,24 +101,24 @@ function renderFighter (fighter, side) {
     <div class="moves">${movesHTML}</div>`;
 };
 
-const startBattle = async () => {
-  renderFighter (state.fighter1,1);
-  renderFighter (state.fighter2,2);
+const startBattle = () => {
+  renderFighter(state.fighter1, 1);
+  renderFighter(state.fighter2, 2);
   showScreen('in-game-screen');
-}
+};
 
-const showScreen = (screenID) =>{
+const showScreen = (screenID) => {
   const allScreens = document.querySelectorAll('.screen');
 
   allScreens.forEach((screen) => {
-    screen.classList.remove('active');    
-});
+    screen.classList.remove('active');
+  });
 
-const target = document.querySelector(`#${screenID}`);
-target.classList.add('active');
+  const target = document.querySelector(`#${screenID}`);
+  target.classList.add('active');
 };
 
-const renderSuggestions = (names,side) => {
+const renderSuggestions = (names, side) => {
   const container = document.querySelector(`#suggestions${side}`);
 
   const buttonsHTML = names
@@ -143,7 +141,7 @@ const handleSearch = (side) => {
     .filter((name) => name.startsWith(typed))
     .slice(0, 10);
 
-    renderSuggestions(matches, side);
+  renderSuggestions(matches, side);
 };
 
 const debounce = (fn, delay) => {
@@ -176,18 +174,17 @@ const handleSelect = async (event, side) => {
 
   state[`fighter${side}`] = fighter;
   container.innerHTML = `<p>${fighter.name} is ready!</p>`;
-  console.log(state);
 
   if (state.fighter1 !== null && state.fighter2 !== null) {
-    return startBattle();
+    startBattle();
   }
 };
 
 const handleAttack = (event, side) => {
   if (event.target.tagName !== 'BUTTON') return;
-  
+
   let opponentSide = 2;
-  if (side ===2) {
+  if (side === 2) {
     opponentSide = 1;
   }
 
@@ -202,18 +199,18 @@ const handleAttack = (event, side) => {
 };
 
 const endBattle = (winnerSide) => {
-  const winner = state[`fighter${winnerSide}`]
+  const winner = state[`fighter${winnerSide}`];
 
   const buttons = document.querySelectorAll('#in-game-screen button');
   buttons.forEach((button) => {
     button.disabled = true;
   });
 
-  const message = document.querySelector(' #results-screen p');
+  const message = document.querySelector('#results-screen p');
   message.textContent = `${winner.name} wins!`;
 
   setTimeout(() => showScreen('results-screen'), 1500);
-}
+};
 
 const resetGame = () => {
   state.fighter1 = null;
@@ -226,7 +223,6 @@ const resetGame = () => {
   document.querySelector('#suggestions2').innerHTML = '';
 
   showScreen('selection-screen');
+};
 
-}
-//startBattle();
 init();
