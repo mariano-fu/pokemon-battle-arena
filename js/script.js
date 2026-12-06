@@ -52,12 +52,23 @@ function renderFighter (fighter, side) {
 };
 
 const startBattle = async () => {
-  const fighter1 = await loadPokemon('pikachu');
-  const fighter2 = await loadPokemon('swampert');
+  const fighter1 = await loadPokemon('groudon');
+  const fighter2 = await loadPokemon('kyogre');
 
   renderFighter(fighter1, 1);
   renderFighter(fighter2, 2);
 
 }
+
+const showScreen = (screenID) =>{
+  const allScreens = document.querySelectorAll('.screen');
+
+  allScreens.forEach((screen) => {
+    screen.classList.remove('active');    
+});
+
+const target = document.querySelector(`#${screenID}`);
+target.classList.add('active');
+};
 
 startBattle();
