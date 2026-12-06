@@ -48,7 +48,7 @@ const loadPokemon = async (pokemonId) => {
         pokemon.sprites.front_default,
       spriteBack: pokemon.sprites.versions['generation-iii']?.emerald?.back_default ??
         pokemon.sprites.back_default ??
-        pokemon.sprites.other?.showdown.back_default ??
+        pokemon.sprites.other?.showdown?.back_default ??
         pokemon.sprites.front_default,
       hp: pokemon.stats.find((entry) => entry.stat.name === 'hp').base_stat,
       moves: pokemon.moves.slice(0, 4).map((entry) => entry.move.name),
@@ -86,7 +86,7 @@ function renderFighter (fighter, side) {
 
 const startBattle = async () => {
   const fighter1 = await loadPokemon('lucario');
-  const fighter2 = await loadPokemon('sprigatito');
+  const fighter2 = await loadPokemon('dugtrio');
 
   renderFighter(fighter1, 1);
   renderFighter(fighter2, 2);
@@ -104,6 +104,6 @@ const target = document.querySelector(`#${screenID}`);
 target.classList.add('active');
 };
 
-startBattle();
-showScreen('selection-screen')
+//startBattle();
+//showScreen('selection-screen')
 init();
