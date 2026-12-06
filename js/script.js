@@ -26,7 +26,10 @@ const loadPokemonList = async () => {
 };
 
 const init = async () => {
+  showScreen('selection-screen');
   pokemonList = await loadPokemonList();
+  document.querySelector('#search1').addEventListener('input', () => handleSearch(1));
+  document.querySelector('#search2').addEventListener('input', () => handleSearch(2));
 };
 
 
@@ -104,6 +107,31 @@ const target = document.querySelector(`#${screenID}`);
 target.classList.add('active');
 };
 
+const renderSuggestions = (names,side) => {
+  const container = document.querySelector(`#suggestions${side}`);
+
+  const buttonsHTML = names
+    .map((name) => `<button type="button">${name}</button>`)
+    .join('');
+
+  container.innerHTML = buttonsHTML;
+};
+
+const handleSearch = (side) => {
+  const input = document.querySelector(`#search${side}`);
+  const typed = input.value.toLowerCase().trim();
+
+  if (typed === '') {
+    renderSuggestions([], side);
+    return;
+  }
+
+  const matches = pokemonList
+    .filter((name) => name.startsWith(typed))
+    .slice(0, 10);
+
+    renderSuggestions(matches, side);
+};
+
 //startBattle();
-//showScreen('selection-screen')
 init();
