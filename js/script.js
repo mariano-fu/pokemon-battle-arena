@@ -38,6 +38,8 @@ const init = async () => {
   document.querySelector('#search2').addEventListener('input', debouncedSearch2);
   document.querySelector('#suggestions1').addEventListener('click', (event) => handleSelect(event, 1));
   document.querySelector('#suggestions2').addEventListener('click', (event) => handleSelect(event, 2));
+  document.querySelector('#fighter1').addEventListener('click', (event) => handleAttack(event, 1));
+  document.querySelector('#fighter2').addEventListener('click', (event) => handleAttack(event, 2));
 };
 
 
@@ -180,6 +182,19 @@ const handleSelect = async (event, side) => {
   }
 };
 
+const handleAttack = (event, side) => {
+  if (event.target.tagName !== 'BUTTON') return;
+  
+  let opponentSide = 2;
+  if (side ===2) {
+    opponentSide = 1;
+  }
+
+  const opponent = state[`fighter${opponentSide}`];
+  const damage = Math.floor(Math.random() * 16) + 5;
+  opponent.currentHp = Math.max(0, opponent.currentHp - damage);
+  renderFighter(opponent, opponentSide);
+};
 
 //startBattle();
 init();
