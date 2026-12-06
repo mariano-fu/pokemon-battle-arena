@@ -28,8 +28,10 @@ const loadPokemonList = async () => {
 const init = async () => {
   showScreen('selection-screen');
   pokemonList = await loadPokemonList();
-  document.querySelector('#search1').addEventListener('input', () => handleSearch(1));
-  document.querySelector('#search2').addEventListener('input', () => handleSearch(2));
+  const debouncedSearch1 = debounce(() => handleSearch(1),300);
+  const debouncedSearch2 = debounce(() => handleSearch(2),300);
+  document.querySelector('#search1').addEventListener('input', debouncedSearch1);
+  document.querySelector('#search2').addEventListener('input', debouncedSearch2);
 };
 
 
@@ -131,6 +133,15 @@ const handleSearch = (side) => {
     .slice(0, 10);
 
     renderSuggestions(matches, side);
+};
+
+const debounce = (fn, delay) => {
+  let timerID;
+
+  return () => {
+    clearTimeout(timerID);
+    timerID = setTimeout(fn, delay);
+  };
 };
 
 //startBattle();
