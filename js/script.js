@@ -28,4 +28,27 @@ const loadPokemon = async (pokemonId) => {
   }
 };
 
-loadPokemon('rayquaza');
+function renderFighter (fighter, side) {
+  const container = document.querySelector(`#fighter${side}`);
+
+  const movesHTML = fighter.moves
+  .map((move) => `<button type="button">${move}</button>`)
+  .join('');
+
+  container.innerHTML = `
+    <img src="${fighter.sprite}" alt="$fighter.name}">
+    <h2>${fighter.name}</h2>
+    <p>HP: ${fighter.hp}</p>
+    <div class="moves">${movesHTML}</div>`;
+};
+
+const startBattle = async () => {
+  const fighter1 = await loadPokemon('pikachu');
+  const fighter2 = await loadPokemon('swampert');
+
+  renderFighter(fighter1, 1);
+  renderFighter(fighter2, 2);
+
+}
+
+startBattle();
