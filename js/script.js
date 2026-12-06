@@ -4,6 +4,11 @@ const POKEMON_ENDPOINT = `${ROOT_ENDPOINT}pokemon/`;
 
 let pokemonList = [];
 
+const state = {
+  fighter1: null,
+  fighter2: null,
+};
+
 const loadPokemonList = async () => {
   try {
     const response = await fetch (POKEMON_ENDPOINT + '?limit=1351');
@@ -17,7 +22,6 @@ const loadPokemonList = async () => {
 
     const names = data.results.map((entry) => entry.name);
 
-    console.log(names);
     return names;
   } catch (e) {
     console.error ('La petición falló', e);
@@ -32,6 +36,8 @@ const init = async () => {
   const debouncedSearch2 = debounce(() => handleSearch(2),300);
   document.querySelector('#search1').addEventListener('input', debouncedSearch1);
   document.querySelector('#search2').addEventListener('input', debouncedSearch2);
+  document.querySelector('#suggestions1').addEventListener('click', (event) => handleSelect(event, 1));
+  document.querySelector('#suggestions2').addEventListener('click', (event) => handleSelect(event, 2));
 };
 
 
@@ -144,5 +150,26 @@ const debounce = (fn, delay) => {
   };
 };
 
+const handleSelect = async (event, side) => {
+  if (event.target.tagName !== 'BUTTON') {
+    return;
+  }
+
+  const name = event.target.textContent;
+  const container = document.querySelector(`#suggestions${side}`);
+
+  container.innerHTML = '<p>Loading...</p>';
+
+  const fighter = await loadPokemon(name);
+
+  if (fighter === null) {
+    container.innerHTML = '<p>Pokemon not found</p>';
+    return;
+  }
+
+  state[`fighter${side}`] = fighter;
+  container.innerHTML = `<p>${fighter.name} is ready!</p>`;
+  console.log(state);
+};
 //startBattle();
 init();
