@@ -31,7 +31,15 @@ const loadPokemonList = async () => {
 
 const init = async () => {
   showScreen('selection-screen');
+
+  const statusMessage = document.querySelector('#list-status');
+  statusMessage.textContent = 'Loading Pokémon list...';
   pokemonList = await loadPokemonList();
+  if (pokemonList.length === 0) {
+    statusMessage.textContent = 'Could not load the Pokémon list. Please refresh the page.';
+    return;
+  }
+  statusMessage.textContent = '';
   const debouncedSearch1 = debounce(() => handleSearch(1), 300);
   const debouncedSearch2 = debounce(() => handleSearch(2), 300);
   document.querySelector('#search1').addEventListener('input', debouncedSearch1);
@@ -140,6 +148,12 @@ const handleSearch = (side) => {
   const matches = pokemonList
     .filter((name) => name.startsWith(typed))
     .slice(0, 10);
+
+  if (matches.length === 0) {
+    const container = document.querySelector(`#suggestions${side}`);
+    container.textContent = 'No Pokémon found';
+    return;
+  }
 
   renderSuggestions(matches, side);
 };
