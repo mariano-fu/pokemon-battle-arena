@@ -96,12 +96,9 @@ function renderFighter (fighter, side) {
 };
 
 const startBattle = async () => {
-  const fighter1 = await loadPokemon('lucario');
-  const fighter2 = await loadPokemon('dugtrio');
-
-  renderFighter(fighter1, 1);
-  renderFighter(fighter2, 2);
-
+  renderFighter (state.fighter1,1);
+  renderFighter (state.fighter2,2);
+  showScreen('in-game-screen');
 }
 
 const showScreen = (screenID) =>{
@@ -170,6 +167,12 @@ const handleSelect = async (event, side) => {
   state[`fighter${side}`] = fighter;
   container.innerHTML = `<p>${fighter.name} is ready!</p>`;
   console.log(state);
+
+  if (state.fighter1 !== null && state.fighter2 !== null) {
+    return startBattle();
+  }
 };
+
+
 //startBattle();
 init();
