@@ -178,7 +178,16 @@ const handleSelect = async (event, side) => {
 
   container.innerHTML = '<p>Loading...</p>';
 
+  state[`fighter${side}`] = null;
+
+  document.querySelector(`#preview${side}`).innerHTML = '';
+  document.querySelector('#start-battle').disabled = true;
+
+  const input = document.querySelector(`#search${side}`);
+  input.disabled = true;
+
   const fighter = await loadPokemon(name);
+  input.disabled = false;
 
   if (fighter === null) {
     container.innerHTML = '<p>Pokemon not found</p>';
