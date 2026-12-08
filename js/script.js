@@ -113,6 +113,7 @@ const renderFighter = (fighter, side) => {
 const startBattle = () => {
   renderFighter(state.fighter1, 1);
   renderFighter(state.fighter2, 2);
+  document.querySelector('#battle-log').textContent = 'Choose a move!';
   showScreen('in-game-screen');
 };
 
@@ -217,6 +218,10 @@ const handleAttack = (event, side) => {
   const damage = Math.floor(Math.random() * 16) + 5;
   opponent.currentHp = Math.max(0, opponent.currentHp - damage);
   renderFighter(opponent, opponentSide);
+
+  const attacker = state[`fighter${side}`];
+  const move = event.target.textContent;
+  document.querySelector('#battle-log').textContent = `${attacker.name} used ${move}! ${damage} damage`;
 
   if (opponent.currentHp === 0) {
     endBattle(side);

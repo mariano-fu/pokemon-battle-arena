@@ -51,7 +51,7 @@ h2, h3 {
     display: grid;
 }
 
-.picker, .fighter, #results-screen {
+.picker, .fighter, #results-screen, #battle-log {
     min-width: 0;
     padding: 16px;
     background: var(--panel);
@@ -136,6 +136,13 @@ button:disabled {
 
 #results-screen {
     text-align: center;
+}
+
+#battle-log {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    text-align: center;
+    margin: 0;
 }
 
 @media (max-width: 600px) {
