@@ -217,6 +217,7 @@ const handleAttack = (event, side) => {
   const damage = Math.floor(Math.random() * 16) + 5;
   opponent.currentHp = Math.max(0, opponent.currentHp - damage);
   renderFighter(opponent, opponentSide);
+  document.querySelector(`#fighter${opponentSide} img`).classList.add('hit');
 
   const attacker = state[`fighter${side}`];
   const move = event.target.textContent;

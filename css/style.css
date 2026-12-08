@@ -145,6 +145,34 @@ button:disabled {
     margin: 0;
 }
 
+.fighter img {
+    animation: idle 1s steps(1) infinite;
+}
+
+@keyframes idle {
+    50% { transform: translateY(-4px);
+    }
+}
+
+.fighter .hit {
+    animation: hit 0.4s, idle 1s steps(1) 0.4s infinite;
+}
+
+@keyframes hit {
+    25% { 
+        transform: translateX(-6px); 
+        opacity: 0.3;
+    }
+    50% {
+        transform: translateX(0); 
+        opacity: 1;
+    }
+    75% {
+        transform: trasnlateX(6px);
+        opacity: 0.3;
+    }
+}
+
 @media (max-width: 600px) {
     #selection-screen, #in-game-screen {
         grid-template-columns: 1fr;
