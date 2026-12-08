@@ -146,5 +146,54 @@ button:disabled {
 }
 
 @media (max-width: 600px) {
-    #selection-screen, .moves {grid-template-columns: 1fr ;}
+    #selection-screen, #in-game-screen {
+        grid-template-columns: 1fr;
+    }
+    
+    #selection-screen .moves {
+        grid-template-columns: 1fr ;
+    }
+
+    .screen {
+        gap: 8px;
+    }
+
+    h1 {
+        font-size: 14px;
+    }
+
+    #fighter2 {
+        grid-column: 1;
+    }
+
+    .fighter {
+        display: grid;
+        grid-template-columns: 80px 1fr;
+        gap: 4px 12px;
+        padding: 8px;
+    }
+
+    .fighter img {
+        grid-row: 1 / 4;
+    }
+
+    .fighter h2, .fighter p {
+        margin: 0;
+    }
+
+    .fighter .moves {
+        grid-column: 1 / -1;
+    }
+
+    .fighter button {
+        padding: 8px 4px;
+        font-size: 10px;
+    }
+
+    #battle-log {
+        padding: 8px;
+    }
+
+
+
 }
