@@ -33,8 +33,8 @@ const init = async () => {
 
   const statusMessage = document.querySelector('#list-status');
   statusMessage.textContent = 'Loading Pokémon list...';
-  pokemonList = await loadPokemonList();
-  if (pokemonList.length === 0) {
+  state.pokemonList = await loadPokemonList();
+  if (state.pokemonList.length === 0) {
     statusMessage.textContent = 'Could not load the Pokémon list. Please refresh the page.';
     return;
   }
@@ -146,7 +146,7 @@ const handleSearch = (side) => {
     return;
   }
 
-  const matches = pokemonList
+  const matches = state.pokemonList
     .filter((name) => name.startsWith(typed))
     .slice(0, 10);
 
