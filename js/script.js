@@ -2,11 +2,10 @@ const ROOT_ENDPOINT = 'https://pokeapi.co/api/v2/';
 
 const POKEMON_ENDPOINT = `${ROOT_ENDPOINT}pokemon/`;
 
-let pokemonList = [];
-
 const state = {
   fighter1: null,
   fighter2: null,
+  pokemonList: [], 
 };
 
 const loadPokemonList = async () => {
