@@ -3,6 +3,7 @@
 A two-Pokémon battle game for Web Development 1, built with HTML, CSS, JavaScript and PokéAPI.
 
 **Play it here:** https://mariano-fu.github.io/pokemon-battle-arena/
+
 **Video (2 min):** https://youtu.be/Qp6Tn_K6QAI
 
 ## How to play
